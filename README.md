@@ -38,6 +38,7 @@ flowchart TB
 | [02](postmortems/02-daily-limit.md) | 아침 검색이 하루 요청 상한을 다 써서 그날 승인된 제출 3건을 못 냄 | 제출이 있는 날은 제출 먼저, 검색은 뒤 |
 | [03](postmortems/03-autosuggest.md) | 작업자 입력창의 자동 제안 문구를 사용자 메모로 읽어 틀린 전제가 보고에 들어감 | 보내기 전 터미널을 ANSI로 읽어 흐린 글씨(자동 제안)인지 확인 |
 | [04](postmortems/04-idle-session.md) | 브라우저 자동화 세션이 30분 유휴로 끊기며 사용자에게 넘긴 탭이 함께 닫힘 | 대기 중 10분마다 가벼운 유지 동작, 다시 켤 때 옛 명령이 재실행되지 않게 |
+| [05](postmortems/05-stale-deploy.md) | 큐에 늦게 남은 옛 실행이 새 배포를 옛 빌드로 덮음, continue-on-error로 실패 단계가 success로 보여 잘못된 보고가 사용자까지 감 | 배포 직전 main 끝과 같은 커밋인지 확인, 실패 원인 코드를 로그에 남김 |
 
 ## How I work with frontier models
 
