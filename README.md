@@ -51,6 +51,9 @@ flowchart TB
 | [세션 안 예약 작업 (CronCreate)](https://code.claude.com/docs/en/scheduled-tasks) | 리더 하트비트 | 리더가 주기적으로 작업자 로그·diff를 읽고 검증 주장을 다시 돌려 봄 | [rules/HEARTBEAT.example.md](rules/HEARTBEAT.example.md) |
 | [CLAUDE.md · auto memory](https://code.claude.com/docs/en/memory) | 세션을 넘는 규칙과 정정 | 사고에서 나온 규칙(지원 기록 대조, 인증번호는 사람만 등)을 메모리 노트로 남겨 다음 세션도 지킴 | 각 사후 분석의 '고친 것' |
 | 코드 검증 + CI | 사실 검사기 평가 | 라벨 붙인 문장 42개로 재현율 0.52 → 0.72, 기준 미달이면 GitHub Actions 실패 | [eval/RESULTS.md](https://github.com/nopgae/job-apply-agent/blob/main/eval/RESULTS.md), [check.yml](https://github.com/nopgae/job-apply-agent/blob/main/.github/workflows/check.yml) |
+| [MCP — 공식 TypeScript SDK, stdio 서버](https://code.claude.com/docs/en/mcp) | 공매 데이터(약 7.9만 건)를 에이전트 도구로 | `claude -p`로 실제 실행한 기록 3개를 웹에서 재생, 정답이 데이터로 정해지는 질문 10개로 도구 선택·숫자 옮기기 평가 10/10 — 평가 중 에이전트가 원본 데이터 오류를 찾음 | [docs/MCP.md](https://github.com/nopgae/used-car-compare/blob/main/docs/MCP.md), [docs/EVAL.md](https://github.com/nopgae/used-car-compare/blob/main/docs/EVAL.md), [/agent](https://nopgae.github.io/used-car-compare/agent/) |
+| 검색 + 인용 검증 (BM25, MCP 도구 `search_docs`·`verify_quote`) | 프로젝트 문서에서 근거 찾기 | 인용이 원문 부분 문자열인지 코드로 확인, 검색 평가 22문항 hit@3 15 → 18/22 | [docs/SEARCH-EVAL.md](https://github.com/nopgae/used-car-compare/blob/main/docs/SEARCH-EVAL.md) |
+| [플러그인 마켓플레이스 (`.claude-plugin/marketplace.json`)](https://code.claude.com/docs/en/plugin-marketplaces) | 직접 만든 스킬·MCP 서버를 남이 설치하게 | `claude plugin validate --strict` 통과, GitHub에서 추가 → 설치 → MCP 서버 2개·도구 7개 연결 확인 | [claude-plugins](https://github.com/nopgae/claude-plugins) |
 
 ## 돌려 볼 조각
 
